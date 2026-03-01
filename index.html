@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow:hidden;
+}
+
+.container{
+    padding:20px;
+    max-width:90%;
+}
+
+h1{
+    font-size:2.5rem;
+    color:#fff;
+    font-weight:800;
+}
+
+p{
+    margin-top:15px;
+    font-size:1.2rem;
+    color:#fff;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    font-size:1rem;
+    border:none;
+    border-radius:25px;
+    background:#fff;
+    color:#ff4e50;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4e50;
+    color:#fff;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:1.8rem;
+    }
+    p{
+        font-size:1rem;
+    }
+}
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday Kritika 🎂</h1>
+    <p>May your day be filled with laughter, surprises & lots of cake! 🍰✨</p>
+    <button onclick="startConfetti()">Celebrate 🎊</button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+let numberOfPieces = 200;
+
+function randomColor(){
+    const colors = ["#ff4e50","#fc913a","#f9d423","#ede574","#e1f5c4","#00c9ff","#92fe9d"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function ConfettiPiece(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height - canvas.height;
+    this.size = Math.random() * 8 + 4;
+    this.speed = Math.random() * 3 + 2;
+    this.color = randomColor();
+    this.rotation = Math.random() * 360;
+}
+
+ConfettiPiece.prototype.update = function(){
+    this.y += this.speed;
+    if(this.y > canvas.height){
+        this.y = 0;
+        this.x = Math.random() * canvas.width;
+    }
+};
+
+ConfettiPiece.prototype.draw = function(){
+    ctx.fillStyle = this.color;
+    ctx.fillRect(this.x, this.y, this.size, this.size);
+};
+
+function init(){
+    pieces = [];
+    for(let i = 0; i < numberOfPieces; i++){
+        pieces.push(new ConfettiPiece());
+    }
+}
+
+function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+function startConfetti(){
+    init();
+    animate();
+}
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
